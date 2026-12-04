@@ -90,3 +90,10 @@ print(f"Jeepney fare, 10 km: {jeep.compute_fare(10):.2f}")
 print(trike.describe())
 print(f"Tricycle fare, 2 km: {trike.compute_fare(2):.2f}")
 print(f"Tricycle fare, 5 km: {trike.compute_fare(5):.2f}")
+
+jeep.set_capacity(0)
+print(f"Jeepney seats after invalid update: {jeep.get_capacity()}")
+jeep.set_capacity(25)
+print(f"Jeepney seats after valid update: {jeep.get_capacity()}")
+
+v = Vehicle("ABC 123", 4)
