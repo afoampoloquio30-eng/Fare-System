@@ -1,5 +1,5 @@
 # CS3 Pair Assessment: Fare System
-# Authors: Aira Kish Agustin
+# Authors: Aira Kish Agustin, Alexis Faith O. Ampoloquio
 # Section: 9-Potassium
 
 from abc import ABC, abstractmethod
@@ -37,6 +37,24 @@ def get_capacity(self):
 
 
 # ===== Jeepney class (Developer A) =====
+class Jeepney(Vehicle):
+    def __init__(self, plate_number, capacity, route):
+        super().__init__(plate_number, capacity)
+        self._route = route
+
+    def get_route(self):
+        return self._route
+
+    def set_route(self, route):
+        self._route = route
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 4:
+            return 13.00
+        return 13.00 + (distance_km - 4) * 1.80
+
+    def describe(self):
+        return f"Jeepney {self._plate_number} | Route: {self._route} | Seats: {self._capacity}"
 
 
 # ===== Tricycle class (Developer B) =====
